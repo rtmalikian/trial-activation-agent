@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+.pytest_cache/
+traces.jsonl
+review_queue.jsonl
+*.egg-info/
