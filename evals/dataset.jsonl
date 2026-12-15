@@ -1,0 +1,8 @@
+{"id": "q1", "query": "IRB submission timeline approval letter before activation", "expected_docs": ["irb_checklist"], "expected_terms": ["IRB", "business days"]}
+{"id": "q2", "query": "pharmacy refrigerated storage temperature monitoring first shipment", "expected_docs": ["site_requirements"], "expected_terms": ["2–8", "pharmacist"]}
+{"id": "q3", "query": "CTA executed budget negotiation site activation blocked", "expected_docs": ["budget_cta"], "expected_terms": ["CTA", "executed"]}
+{"id": "q4", "query": "EDC accounts provisioned delegation of authority log training", "expected_docs": ["site_requirements"], "expected_terms": ["EDC", "Delegation"]}
+{"id": "q5", "query": "first patient first visit FPFV site activation target 45 days", "expected_docs": ["protocol_synopsis"], "expected_terms": ["FPFV", "45 days"]}
+{"id": "q6", "query": "central laboratory kits centrifuge calibration CLIA", "expected_docs": ["site_requirements"], "expected_terms": ["laboratory", "CLIA"]}
+{"id": "q7", "query": "informed consent washout biologic 12-week", "expected_docs": ["irb_checklist", "protocol_synopsis"], "expected_terms": ["washout"]}
+{"id": "q8", "query": "financial disclosure PI sub-investigators before activation", "expected_docs": ["budget_cta"], "expected_terms": ["financial disclosure"]}

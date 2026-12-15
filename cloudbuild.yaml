@@ -1,0 +1,40 @@
+# Cloud Build: test -> eval gate -> image -> Cloud Run deploy.
+# The eval step fails the build when grounding/retrieval thresholds regress,
+# so a quality regression never reaches production.
+steps:
+  - name: python:3.12-slim
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        pip install -e ".[dev,observability]"
+        python -m pytest -q
+        python evals/run_evals.py
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/trial-activation/agent:$SHORT_SHA
+      - .
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/trial-activation/agent:$SHORT_SHA
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - trial-activation-agent
+      - --image
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/trial-activation/agent:$SHORT_SHA
+      - --region
+      - ${_REGION}
+      - --service-account
+      - trial-activation@$PROJECT_ID.iam.gserviceaccount.com
+      - --set-env-vars
+      - GCP_PROJECT=$PROJECT_ID,GCP_LOCATION=${_REGION},VERTEX_MODEL=gemini-2.0-flash-001
+substitutions:
+  _REGION: us-central1
+options:
+  logging: GCS_ONLY

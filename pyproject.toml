@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trial-activation-agent"
+version = "0.1.0"
+description = "LangGraph clinical-trial site activation agent: hybrid RAG, MCP tools, Langfuse observability, GCP/Vertex AI deployment"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=0.2",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+gcp = ["google-cloud-aiplatform>=1.60", "google-cloud-bigquery>=3.20"]
+observability = ["langfuse>=2.50"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+trial-activation = "trial_activation.cli:main"
+trial-activation-mcp = "trial_activation.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

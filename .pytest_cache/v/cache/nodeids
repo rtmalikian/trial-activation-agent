@@ -1,0 +1,13 @@
+[
+  "tests/test_agent.py::test_agent_blocks_phi",
+  "tests/test_agent.py::test_agent_builds_grounded_checklist",
+  "tests/test_agent.py::test_trace_written",
+  "tests/test_evals.py::test_eval_thresholds",
+  "tests/test_guardrails.py::test_scan_phi_detects_ssn_shape",
+  "tests/test_guardrails.py::test_verify_grounding_drops_ungrounded",
+  "tests/test_mcp.py::test_mcp_build_checklist_tool",
+  "tests/test_mcp.py::test_mcp_tools_list_and_search",
+  "tests/test_retrieval.py::test_corpus_loads",
+  "tests/test_retrieval.py::test_hybrid_search_finds_irb_timeline",
+  "tests/test_retrieval.py::test_hybrid_search_finds_pharmacy_storage"
+]

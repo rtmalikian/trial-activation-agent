@@ -1,0 +1,43 @@
+# Cloud Run service definition (Knative YAML) for the activation agent.
+# Apply with: gcloud run services replace deploy/cloud-run-service.yaml
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: trial-activation-agent
+  annotations:
+    run.googleapis.com/ingress: internal-and-cloud-load-balancing
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/maxScale: "5"
+        run.googleapis.com/execution-environment: gen2
+    spec:
+      serviceAccountName: trial-activation@PROJECT_ID.iam.gserviceaccount.com
+      containers:
+        - image: REGION-docker.pkg.dev/PROJECT_ID/trial-activation/agent:latest
+          resources:
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          env:
+            - name: GCP_PROJECT
+              value: PROJECT_ID
+            - name: GCP_LOCATION
+              value: us-central1
+            - name: VERTEX_MODEL
+              value: gemini-2.0-flash-001
+            - name: BIGQUERY_TRACE_TABLE
+              value: PROJECT_ID.agent_observability.traces
+            - name: LANGFUSE_HOST
+              value: https://cloud.langfuse.com
+            - name: LANGFUSE_PUBLIC_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: langfuse-public-key
+                  key: latest
+            - name: LANGFUSE_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: langfuse-secret-key
+                  key: latest
